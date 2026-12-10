@@ -97,10 +97,10 @@ func main(cur realm) {
 // ## Balances
 //
 // ```
-// alice          0.00                |
-// bayu         +56.00                |██████████████
-// citra        -14.00            ░░░░|
-// g1v35k…l0eu  -42.00     ░░░░░░░░░░░|
+// alice          0.00          |
+// bayu         +56.00          |++++++++
+// citra        -14.00        --|
+// g1v35k…l0eu  -42.00    ------|
 // ```
 //
 // Plus means the tab owes them; minus means they owe.
@@ -109,12 +109,10 @@ func main(cur realm) {
 //
 // These 2 payments square the tab.
 //
-// | Who pays | To | Amount | |
-// | --- | --- | ---: | --- |
-// | g1v35k…l0eu | bayu | 42.00 GNOT | [Pay in GNOT](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=Settle&tabID=1&to=g1vfshja2lta047h6lta047h6lta047h6lca9k5r&.send=42000000ugnot) · [bayu got it in cash](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=RecordPayment&tabID=1&from=g1v35k6ctnta047h6lta047h6lta047h6lxwl0eu&amount=42.00) |
-// | citra | bayu | 14.00 GNOT | [Pay in GNOT](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=Settle&tabID=1&to=g1vfshja2lta047h6lta047h6lta047h6lca9k5r&.send=14000000ugnot) · [bayu got it in cash](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=RecordPayment&tabID=1&from=g1vd5hgunpta047h6lta047h6lta047h6lr4mlzp&amount=14.00) |
+// - **g1v35k…l0eu → bayu** 42.00 GNOT: [pay in GNOT](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=Settle&tabID=1&to=g1vfshja2lta047h6lta047h6lta047h6lca9k5r&.send=42000000ugnot) or [bayu got it in cash](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=RecordPayment&tabID=1&from=g1v35k6ctnta047h6lta047h6lta047h6lxwl0eu&amount=42.00)
+// - **citra → bayu** 14.00 GNOT: [pay in GNOT](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=Settle&tabID=1&to=g1vfshja2lta047h6lta047h6lta047h6lca9k5r&.send=14000000ugnot) or [bayu got it in cash](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=RecordPayment&tabID=1&from=g1vd5hgunpta047h6lta047h6lta047h6lr4mlzp&amount=14.00)
 //
-// *Pay in GNOT* opens the call with the amount attached; sign it with Adena or gnokey. Only the person being paid can mark a cash payment.
+// *Pay in GNOT* opens the call with the amount already attached; sign it with Adena or gnokey. Only the person being paid can mark a cash payment.
 //
 // ## Log an expense
 //
@@ -141,12 +139,12 @@ func main(cur realm) {
 //
 // ## Members
 //
-// | Name | Address | Balance |
-// | --- | --- | ---: |
-// | alice | [g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh](/u/g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh) | 0.00 |
-// | bayu | [g1vfshja2lta047h6lta047h6lta047h6lca9k5r](/u/g1vfshja2lta047h6lta047h6lta047h6lca9k5r) | +56.00 |
-// | citra | [g1vd5hgunpta047h6lta047h6lta047h6lr4mlzp](/u/g1vd5hgunpta047h6lta047h6lta047h6lr4mlzp) | -14.00 |
-// | no nickname | [g1v35k6ctnta047h6lta047h6lta047h6lxwl0eu](/u/g1v35k6ctnta047h6lta047h6lta047h6lxwl0eu) | -42.00 |
+// - alice, 0.00 GNOT, [g1v9kx…40gh](/u/g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh)
+// - bayu, +56.00 GNOT, [g1vfsh…9k5r](/u/g1vfshja2lta047h6lta047h6lta047h6lca9k5r)
+// - citra, -14.00 GNOT, [g1vd5h…mlzp](/u/g1vd5hgunpta047h6lta047h6lta047h6lr4mlzp)
+// - *no nickname*, -42.00 GNOT, [g1v35k…l0eu](/u/g1v35k6ctnta047h6lta047h6lta047h6lxwl0eu)
+//
+// <gno-details summary="Set your nickname or add someone">
 //
 // <gno-form exec="SetNickname">
 //   <gno-input name="tabID" value="1" readonly="true" description="Tab" />
@@ -157,6 +155,8 @@ func main(cur realm) {
 //   <gno-input name="tabID" value="1" readonly="true" description="Tab" />
 //   <gno-input name="who" placeholder="Address of someone to add" />
 // </gno-form>
+//
+// </gno-details>
 //
 // =====
 // # Not found

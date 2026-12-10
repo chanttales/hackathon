@@ -10,7 +10,7 @@ import (
 
 const (
 	homeListSize = 30
-	barWidth     = 14
+	barWidth     = 8
 )
 
 // Render serves two pages: the home page ("") and one tab ("tab/<id>").
@@ -96,15 +96,14 @@ func renderTab(t *Tab) string {
 		} else {
 			b.WriteString(ufmt.Sprintf("These %d payments square the tab.\n\n", len(plan)))
 		}
-		b.WriteString("| Who pays | To | Amount | |\n| --- | --- | ---: | --- |\n")
 		for _, p := range plan {
 			from, to := address(p.From), address(p.To)
 			pay := ufmt.Sprintf("%s$help&func=Settle&tabID=%d&to=%s&.send=%dugnot", realmPath, t.ID, to, p.Amount)
 			got := ufmt.Sprintf("%s$help&func=RecordPayment&tabID=%d&from=%s&amount=%s", realmPath, t.ID, from, formatGNOT(p.Amount))
-			b.WriteString(ufmt.Sprintf("| %s | %s | %s GNOT | [Pay in GNOT](%s) · [%s got it in cash](%s) |\n",
+			b.WriteString(ufmt.Sprintf("- **%s → %s** %s GNOT: [pay in GNOT](%s) or [%s got it in cash](%s)\n",
 				t.label(from), t.label(to), formatGNOT(p.Amount), pay, t.label(to), got))
 		}
-		b.WriteString("\n*Pay in GNOT* opens the call with the amount attached; sign it with Adena or gnokey. ")
+		b.WriteString("\n*Pay in GNOT* opens the call with the amount already attached; sign it with Adena or gnokey. ")
 		b.WriteString("Only the person being paid can mark a cash payment.\n\n")
 	}
 
@@ -141,22 +140,23 @@ func renderTab(t *Tab) string {
 	}
 
 	b.WriteString("## Members\n\n")
-	b.WriteString("| Name | Address | Balance |\n| --- | --- | ---: |\n")
 	for i, m := range t.members {
 		name := m.nick
 		if name == "" {
-			name = "no nickname"
+			name = "*no nickname*"
 		}
-		b.WriteString(ufmt.Sprintf("| %s | [%s](/u/%s) | %s |\n", name, m.addr, m.addr, signed(bals[i].Net)))
+		b.WriteString(ufmt.Sprintf("- %s, %s GNOT, [%s](/u/%s)\n", name, signed(bals[i].Net), short(m.addr), m.addr))
 	}
-	b.WriteString("\n<gno-form exec=\"SetNickname\">\n")
+	b.WriteString("\n<gno-details summary=\"Set your nickname or add someone\">\n\n")
+	b.WriteString("<gno-form exec=\"SetNickname\">\n")
 	b.WriteString(ufmt.Sprintf("  <gno-input name=\"tabID\" value=\"%d\" readonly=\"true\" description=\"Tab\" />\n", t.ID))
 	b.WriteString("  <gno-input name=\"nick\" placeholder=\"Your nickname on this tab: a-z, 0-9, - or _\" />\n")
 	b.WriteString("</gno-form>\n\n")
 	b.WriteString("<gno-form exec=\"AddMember\">\n")
 	b.WriteString(ufmt.Sprintf("  <gno-input name=\"tabID\" value=\"%d\" readonly=\"true\" description=\"Tab\" />\n", t.ID))
 	b.WriteString("  <gno-input name=\"who\" placeholder=\"Address of someone to add\" />\n")
-	b.WriteString("</gno-form>\n")
+	b.WriteString("</gno-form>\n\n")
+	b.WriteString("</gno-details>\n")
 	return b.String()
 }
 
@@ -164,8 +164,9 @@ func renderNotFound(msg string) string {
 	return "# Not found\n\n" + msg + " [See all tabs](" + realmPath + ")\n"
 }
 
-// ledger draws balances as a chalkboard-style table in monospace: owing to
-// the left of the line, owed to the right.
+// ledger draws balances as a chalkboard-style tally in monospace: owing as
+// "-" to the left of the line, owed as "+" to the right. Plain ASCII keeps the
+// columns aligned in every font, and the bars are short enough for a phone.
 func (t *Tab) ledger() string {
 	bals := t.balances()
 	nameW, amtW := 4, 4
@@ -193,9 +194,9 @@ func (t *Tab) ledger() string {
 		}
 		left, right := "", ""
 		if bl.Net < 0 {
-			left = strings.Repeat("░", n)
+			left = strings.Repeat("-", n)
 		} else {
-			right = strings.Repeat("█", n)
+			right = strings.Repeat("+", n)
 		}
 		b.WriteString(padRight(names[i], nameW) + "  " + padLeft(amts[i], amtW) + "  ")
 		b.WriteString(padLeft(left, barWidth) + "|" + right + "\n")
@@ -240,6 +241,10 @@ func (t *Tab) label(a address) string {
 	if m := t.find(a); m != nil && m.nick != "" {
 		return m.nick
 	}
+	return short(a)
+}
+
+func short(a address) string {
 	s := string(a)
 	if len(s) > 12 {
 		return s[:6] + "…" + s[len(s)-4:]
