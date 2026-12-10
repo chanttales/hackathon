@@ -5,6 +5,7 @@ package tabkeep
 // filetests/, where each step can run as a different user.
 
 import (
+	"chain"
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
@@ -156,4 +157,15 @@ func TestParseAndFormatGNOT(t *testing.T) {
 	uassert.Equal(t, "0.50", formatGNOT(500_000))
 	uassert.Equal(t, "-2.00", formatGNOT(-2_000_000))
 	uassert.Equal(t, "0.00", formatGNOT(0))
+}
+
+// In unit tests the caller seen by a crossing function is a package realm,
+// not a wallet. That is exactly the case Settle must refuse: a realm or a
+// maketx run script could have spent the sent coins before calling.
+func TestSettleRefusesNonWalletCaller(cur realm, t *testing.T) {
+	id := OpenTab(cross(cur), "Pizza", list(bayu))
+	testing.SetOriginSend(chain.Coins{{"ugnot", 5_000_000}})
+	uassert.AbortsContains(t, cur, "directly from your wallet", func() {
+		Settle(cross(cur), id, bayu)
+	})
 }
