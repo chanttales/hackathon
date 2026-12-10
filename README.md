@@ -22,9 +22,6 @@ The realm serves three pages:
 | `scripts/seed-local.sh` | Fills a local gnodev chain with the two demo tabs shown in the screenshots. |
 | `scripts/use-namespace.sh` | Moves both packages to your own address before you deploy. |
 | `docs/design.md` | Why the page looks the way it does, and the checks it was held to. |
-| `scripts/slop-check.sh` | Fails on filler wording and em dashes in docs, realm code and scripts. |
-| `AGENTS.md`, `CLAUDE.md`, `.claude/` | Rules, a review skill and an edit hook for coding agents working on this repo. |
-| `docs/research/ai-slop.md` | The research those rules come from, with sources. |
 
 ## How it works
 
