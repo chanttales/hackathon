@@ -12,7 +12,7 @@ A shared tab for small groups on Gno.land: log who paid, see who owes whom, and 
 
 ## Short description (about 80 words)
 
-Tabkeep is a Gno.land realm for splitting costs in a group. Whoever pays for something logs it; the realm keeps every member's balance in exact integer ugnot and works out the fewest payments that square the tab. Each person sees only the buttons that are theirs: pay what you owe in GNOT, which the realm forwards to the receiver and records in the same transaction, or mark cash you received. The splitting and settlement logic is a separate pure package that any realm can import.
+Tabkeep is a Gno.land realm for splitting costs in a group. Whoever pays for something logs it; the realm keeps every member's balance in exact integer ugnot and plans the payments that square the tab, at most one fewer than the number of members. Each person sees only the buttons that are theirs: pay what you owe in GNOT, which the realm forwards to the receiver and records in the same transaction, or mark cash you received. The splitting and settlement logic is a separate pure package that any realm can import.
 
 ## Details (longer field)
 
@@ -24,14 +24,16 @@ Paying is on chain. `Settle` takes the GNOT attached to the call, checks that th
 
 **How it is built**
 
-- `p/<addr>/tabsplit`: a stateless package. `Split` divides an amount by weights without losing a single ugnot. `Settle` turns balances into a payment plan. Both are tested on odd amounts, uneven weights and very large numbers.
+- `p/<addr>/tabsplit`: a stateless package. `Split` divides an amount by weights without losing a single ugnot. `Settle` turns balances into a payment plan. `Split` is tested on odd amounts, uneven weights and amounts up to 9,000,000,000,000,000 ugnot; `Settle` on chained creditors, ties and unbalanced input.
 - `r/<addr>/tabkeep`: the realm. Tabs, members, nicknames, expenses, voiding, payments, and `BalanceOf`, `Plan` and `TabsOf` for other realms to read.
 - The interface is the realm's own `Render` page in gnoweb: summary cards, a balance tally, one card per member with their own pay or cash buttons, an expense form, history, and a page per address listing all of that person's tabs.
 - Unit tests plus filetests that run multi-user scenarios as real transactions from different addresses, including refused overpayments and outsiders.
 
 **Why it matters**
 
-Splitting costs is something everyone does and nobody enjoys. Most apps stop at "who owes whom" and leave the payment to another app. On Gno.land the ledger and the payment can be the same transaction, and the record is public and cannot be edited after the fact.
+A split app can tell you that you owe bayu 14 GNOT; paying him still happens somewhere else, and nothing links the payment back to the debt. On Gno.land the ledger and the payment are one transaction, and the record is public: an expense can be voided, but it stays in the history, struck through, with the name of whoever voided it.
+
+Limits: up to 20 members and 400 expenses per tab, settlement in ugnot only, and every tab is public.
 
 **Links**
 
@@ -77,7 +79,7 @@ Gno.land, realm, payments, GNOT, social, utility
 
 **Screen:** scroll to *Who owes what*. Show the tally, then the person cards.
 
-**Say:** "Every member gets a card. If you owe, it says how much and to whom, with a button to pay. If you are owed, you get buttons to mark cash you received. Tabkeep works out the fewest payments that square the tab."
+**Say:** "Every member gets a card. If you owe, it says how much and to whom, with a button to pay. If you are owed, you get buttons to mark cash you received. Tabkeep plans the payments that square the tab, at most one fewer than the number of members."
 
 ## Scene 5: pay in GNOT (1:35 to 2:15)
 
