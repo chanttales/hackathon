@@ -103,7 +103,7 @@ func renderTab(t *Tab) string {
 			b.WriteString(ufmt.Sprintf("- **%s → %s** %s GNOT: [pay in GNOT](%s) or [%s got it in cash](%s)\n",
 				t.label(from), t.label(to), formatGNOT(p.Amount), pay, t.label(to), got))
 		}
-		b.WriteString("\n*Pay in GNOT* opens the call with the amount already attached; sign it with Adena or gnokey. ")
+		b.WriteString("\n*Pay in GNOT* opens the call with everything filled in; gnoweb asks you to confirm adding the amount, then you sign with Adena or gnokey. ")
 		b.WriteString("Only the person being paid can mark a cash payment.\n\n")
 	}
 

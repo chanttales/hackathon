@@ -112,7 +112,7 @@ func main(cur realm) {
 // - **g1v35k…l0eu → bayu** 42.00 GNOT: [pay in GNOT](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=Settle&tabID=1&to=g1vfshja2lta047h6lta047h6lta047h6lca9k5r&.send=42000000ugnot) or [bayu got it in cash](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=RecordPayment&tabID=1&from=g1v35k6ctnta047h6lta047h6lta047h6lxwl0eu&amount=42.00)
 // - **citra → bayu** 14.00 GNOT: [pay in GNOT](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=Settle&tabID=1&to=g1vfshja2lta047h6lta047h6lta047h6lca9k5r&.send=14000000ugnot) or [bayu got it in cash](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tabkeep$help&func=RecordPayment&tabID=1&from=g1vd5hgunpta047h6lta047h6lta047h6lr4mlzp&amount=14.00)
 //
-// *Pay in GNOT* opens the call with the amount already attached; sign it with Adena or gnokey. Only the person being paid can mark a cash payment.
+// *Pay in GNOT* opens the call with everything filled in; gnoweb asks you to confirm adding the amount, then you sign with Adena or gnokey. Only the person being paid can mark a cash payment.
 //
 // ## Log an expense
 //
