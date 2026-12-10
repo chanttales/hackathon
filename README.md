@@ -1,6 +1,6 @@
 # Tabkeep
 
-A shared tab for small groups on Gno.land. Whoever pays for something logs it, Tabkeep keeps everyone's balance in exact integer ugnot, and when it is time to square up it lists the fewest payments that clear the tab. A debt can be paid in GNOT through the realm, which forwards the coins and marks the debt paid in the same transaction, or marked as paid in cash by the person who received it.
+A shared tab for small groups on Gno.land. Whoever pays for something logs it, Tabkeep keeps everyone's balance in exact integer ugnot, and when it is time to square up it lists the payments that clear the tab, at most one fewer than the number of members. A debt can be paid in GNOT through the realm, which forwards the coins and marks the debt paid in the same transaction, or marked as paid in cash by the person who received it.
 
 Everything lives in the realm's own `Render` page. There is no separate frontend: gnoweb shows the tab, and its forms and action buttons do the writing.
 
