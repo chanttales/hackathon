@@ -6,15 +6,25 @@ Four people are back from a trip. One of them opens the tab on a phone and wants
 
 The page is rendered by gnoweb from the realm's Markdown. That fixes most of the visual language (type, colours, form styling) and rules out anything gnoweb cannot draw: no custom buttons, no charts, no wallet state, no "signed in as", because `Render` never knows who is looking. The design work is choosing what to say, in what order, with the elements gnoweb gives.
 
-Dials used for this page: energy 1 (a ledger, not a launch), rhythm 2 (short sections, each with one job), motion 1 (none; gnoweb has no animation and the page does not need it).
+Dials used for this page: energy 2 (a ledger with clear calls to act, not a launch page), rhythm 2 (short sections, each with one job), motion 1 (none; gnoweb has no animation and the page does not need it).
+
+The first build used only headings, lists and one code block, and read as a plain document. The second pass uses the blocks gnoweb on Onyx can draw: `gno-frame` cards, `gno-columns` grids, `gno-button`, `gno-icon` and alerts. Each one was added for a job on the page, listed below.
 
 ## Decisions
 
-**Balances first, as a monospace tally.** A code block is the one place gnoweb keeps columns aligned. Each member gets a signed amount and a bar: `-` to the left of the line when they owe, `+` to the right when they are owed. It reads like chalk marks on a bar's tab, which is where the name comes from. The bars use plain ASCII because the first version used block characters, and gnoweb's monospace fallback drew them at a different width so the axis drifted. Bars are 8 characters wide so the block fits a 390 px phone without scrolling.
+**Balances as a monospace tally.** A code block is the one place gnoweb keeps columns aligned. Each member gets a signed amount and a bar: `-` to the left of the line when they owe, `+` to the right when they are owed. It reads like chalk marks on a bar's tab, which is where the name comes from. The bars use plain ASCII because the first version used block characters, and gnoweb's monospace fallback drew them at a different width so the axis drifted. Bars are 8 characters wide so the block fits a 390 px phone without scrolling.
 
-**The plan as sentences, not a table.** The first version used a four-column table. On a phone the columns squeezed "Amount" into three lines. A list item, "citra → bayu 14.00 GNOT: pay in GNOT or bayu got it in cash", wraps cleanly and puts the action next to the debt it clears.
+**Summary cards answer "where do we stand" first.** Three cards: total logged, left to settle, paid back. All three are computed from the tab; on an empty or square tab an alert says so in words instead.
 
-**"Pay in GNOT" is a link, not a form.** gnoweb forms cannot attach coins. The link opens gnoweb's own action page for `Settle` with the tab, the receiver and `.send` filled in. gnoweb then shows a warning that the link requests coins and makes the payer switch on "Add to the command" before signing. That extra step is gnoweb protecting the payer, so the page text tells people to expect it. The cash link prefills `RecordPayment` for the person being paid, the only one allowed to call it.
+**One card per person, with only their own buttons.** The old plan list asked readers to find their own line among everyone's. Now each member's card says what they owe or are owed and carries the buttons that are theirs to press: "Pay bayu 14.00 GNOT" for a debtor, "Got 14.00 in cash from citra" for a creditor, because only the receiver may mark cash. Square members get a check and no buttons. Cards sit two per row and stack on a phone.
+
+**A page per address.** `:member/<address>` lists every tab one address is on, with what is left to pay or collect across all of them, so someone in several groups does not have to open each tab. Member names on a tab link to it.
+
+**Help next to the form, with this tab's names.** The expense form shares a row with a short list that explains the fields using two real member nicknames from the tab, so the example `alice, bayu` with weights `2,1` matches the people on screen.
+
+**Why not a table for the plan.** An early version put the payment plan in a four-column table; on a phone it squeezed "Amount" into three lines. That is why the plan now lives inside the person cards as one short sentence each.
+
+**Pay buttons are links, not forms.** gnoweb forms cannot attach coins. The link opens gnoweb's own action page for `Settle` with the tab, the receiver and `.send` filled in. gnoweb then shows a warning that the link requests coins and makes the payer switch on "Add to the command" before signing. That extra step is gnoweb protecting the payer, so the page text tells people to expect it. The cash link prefills `RecordPayment` for the person being paid, the only one allowed to call it.
 
 **One form open, two folded.** Logging an expense is the common write, so its form is open. Setting a nickname and adding a member happen once per person, so they sit inside a `gno-details` block at the bottom.
 
@@ -29,8 +39,8 @@ The first Figma pass was rejected against the [anti-slop](https://github.com/miq
 | Check | Result | Evidence |
 | --- | --- | --- |
 | No invented numbers or testimonials | pass | every figure on the screens comes from `scripts/seed-local.sh` running against gnodev |
-| Every control does something | pass | each form maps to a realm function; both payment links open a prefilled call; tested by clicking through on gnodev |
-| Empty, error and not-found states | pass | `filetests/z9_render_filetest.gno` covers empty home, populated home, tab page; not-found renders for `tab/99` and bad paths |
+| Every control does something | pass | each form maps to a realm function; pay, cash, void, member and tab-card links clicked through with Playwright on gnodev and land on the right prefilled call or page |
+| Empty, error and not-found states | pass | `filetests/z9_render_filetest.gno` covers empty home, populated home, tab page, member page, an address on no tab, a bad address, and not-found for `tab/99` and bad paths |
 | Phone layout | pass | Playwright at iPhone 13 size: no horizontal overflow, ledger fits, see `tab-phone.png` |
 | No console errors | pass | Playwright console listener on home, two tabs and not-found |
 | No em dashes in UI or docs | pass | `grep` over `*.gno` and `*.md` |

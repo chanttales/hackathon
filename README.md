@@ -2,7 +2,13 @@
 
 A shared tab for small groups on Gno.land. Whoever pays for something logs it, Tabkeep keeps everyone's balance in exact integer ugnot, and when it is time to square up it lists the fewest payments that clear the tab. A debt can be paid in GNOT through the realm, which forwards the coins and marks the debt paid in the same transaction, or marked as paid in cash by the person who received it.
 
-Everything lives in the realm's own `Render` page. There is no separate frontend: gnoweb shows the tab, and its forms and action links do the writing.
+Everything lives in the realm's own `Render` page. There is no separate frontend: gnoweb shows the tab, and its forms and action buttons do the writing.
+
+The realm serves three pages:
+
+- the home page, with a form to open a tab and a card for each recent tab;
+- `:tab/<id>`, with summary cards (logged, left to settle, paid back), a balance tally, one card per member with the buttons that are theirs to press (pay what you owe, or mark cash you received), the expense form, and the history;
+- `:member/<address>`, every tab one address is on, with what it has left to pay or collect across all of them.
 
 ![Tab page, desktop](docs/tab-desktop.png)
 
@@ -38,7 +44,7 @@ Paying is `Settle(tabID, to)` with GNOT attached. The realm checks that the call
 | `VoidExpense(tabID, expenseID)` | only the member who logged it |
 | `Settle(tabID, to)` with GNOT attached | a member who owes, from a wallet |
 | `RecordPayment(tabID, from, amount)` | the member who received cash |
-| `BalanceOf(tabID, who)`, `Plan(tabID)` | read-only, for other realms or scripts |
+| `BalanceOf(tabID, who)`, `Plan(tabID)`, `TabsOf(who)` | read-only, for other realms or scripts |
 
 Amounts are written in GNOT (`48`, `12.5`, `12,5`), up to 6 decimals. `between` takes nicknames or addresses separated by commas; empty means everyone.
 
@@ -90,4 +96,9 @@ Live deployment: *link added after deploy*.
 
 ## Design
 
-The first Figma pass looked like a fintech landing page: stat cards with made-up numbers, a "How it works" row, a connect-wallet button gnoweb cannot render. It was thrown away. The current screens in [Figma](https://www.figma.com/design/Zx941dMLVu3ZvIEqHyj6Dc) (page "v2 · matches gnoweb") are drawn from what `Render` actually produces, including the empty home, the action page that "pay in GNOT" opens, and the not-found page. The reasoning is in [docs/design.md](docs/design.md).
+![Home page](docs/home-desktop.png)
+
+![Member page](docs/member-desktop.png)
+
+
+The first Figma pass looked like a fintech landing page: stat cards with made-up numbers, a "How it works" row, a connect-wallet button gnoweb cannot render. It was thrown away. The current screens in [Figma](https://www.figma.com/design/Zx941dMLVu3ZvIEqHyj6Dc) (page "v2 · matches gnoweb") are drawn from what `Render` actually produces, including the empty home, the member page, the action page that a pay button opens, and the not-found page. The reasoning is in [docs/design.md](docs/design.md).
