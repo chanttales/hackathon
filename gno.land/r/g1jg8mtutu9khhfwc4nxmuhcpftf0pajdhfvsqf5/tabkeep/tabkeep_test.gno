@@ -131,6 +131,19 @@ func TestMembersAndNicknames(cur realm, t *testing.T) {
 	})
 }
 
+func TestTabsOfFollowsMembership(cur realm, t *testing.T) {
+	before := len(TabsOf(bayu))
+	a := OpenTab(cross(cur), "Rent", bayu.String())
+	OpenTab(cross(cur), "Snacks", "")
+	c := OpenTab(cross(cur), "Gym", "")
+	AddMember(cross(cur), c, bayu)
+	got := TabsOf(bayu)
+	uassert.Equal(t, before+2, len(got))
+	uassert.Equal(t, a, got[len(got)-2])
+	uassert.Equal(t, c, got[len(got)-1])
+	uassert.Equal(t, 0, len(TabsOf(eve)))
+}
+
 func TestParseAndFormatGNOT(t *testing.T) {
 	cases := map[string]int64{
 		"48":       48_000_000,

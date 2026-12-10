@@ -64,6 +64,7 @@ type Tab struct {
 
 var (
 	tabs      avl.Tree // tabKey(id) -> *Tab
+	byMember  avl.Tree // address -> []int, the tabs an address is on
 	lastTabID int
 	realmPath string // e.g. /r/g1.../tabkeep, for links in Render
 )
@@ -263,6 +264,23 @@ func (t *Tab) addMember(a address) {
 		panic(ufmt.Sprintf("a tab holds at most %d members", maxMembers))
 	}
 	t.members = append(t.members, &member{addr: a})
+	var ids []int
+	if v := byMember.Get(string(a)); v != nil {
+		ids = v.([]int)
+	}
+	byMember.Set(string(a), append(ids, t.ID))
+}
+
+// TabsOf returns the IDs of the tabs an address is on, oldest first.
+func TabsOf(who address) []int {
+	v := byMember.Get(string(who))
+	if v == nil {
+		return nil
+	}
+	ids := v.([]int)
+	out := make([]int, len(ids))
+	copy(out, ids)
+	return out
 }
 
 func (t *Tab) find(a address) *member {
